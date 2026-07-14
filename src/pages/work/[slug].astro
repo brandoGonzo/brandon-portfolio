@@ -3,12 +3,12 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
-    const studies = await getCollection("case-studies");
+  const studies = await getCollection("case-studies");
 
-    return studies.map((study: CollectionEntry<"case-studies">) => ({
-        params: { slug: study.id },
-        props: { study },
-    }));
+  return studies.map((study: CollectionEntry<"case-studies">) => ({
+    params: { slug: study.id },
+    props: { study },
+  }));
 }
 
 const { study } = Astro.props;
@@ -17,124 +17,124 @@ const { title, summary, role, year, tags } = study.data;
 ---
 
 <BaseLayout title={`${title} — Brandon Gonzales`} description={summary}>
-    <article class="case-study">
-        <header>
-            <p class="eyebrow">Case Study · {year}</p>
-            <h1>{title}</h1>
-            <p class="summary">{summary}</p>
+  <article class="case-study">
+    <header>
+      <p class="eyebrow">Case Study · {year}</p>
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
 
-            <dl class="metadata">
-                <div>
-                    <dt>Role</dt>
-                    <dd>{role}</dd>
-                </div>
-
-                <div>
-                    <dt>Focus</dt>
-                    <dd>{tags.join(" · ")}</dd>
-                </div>
-            </dl>
-        </header>
-
-        <div class="prose">
-            <Content />
+      <dl class="metadata">
+        <div>
+          <dt>Role</dt>
+          <dd>{role}</dd>
         </div>
-    </article>
+
+        <div>
+          <dt>Focus</dt>
+          <dd>{tags.join(" · ")}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
 </BaseLayout>
 
 <style>
-    .case-study {
-        width: min(760px, 100%);
-        margin: 0 auto;
-        padding: 7rem 0;
-    }
+  .case-study {
+    width: min(760px, 100%);
+    margin: 0 auto;
+    padding: 7rem 0;
+  }
 
-    .summary {
-        max-width: 650px;
-        margin: 2rem 0 3rem;
-        color: #4e4943;
-        font-size: 1.25rem;
+  .summary {
+    max-width: 650px;
+    margin: 2rem 0 3rem;
+    color: #4e4943;
+    font-size: 1.25rem;
+  }
+
+  .metadata {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid #c9c4bc;
+    border-bottom: 1px solid #c9c4bc;
+  }
+
+  dt {
+    margin-bottom: 0.25rem;
+    color: #685f56;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .prose {
+    margin-top: 4rem;
+    font-size: 1.1rem;
+  }
+
+  .prose :global(hr) {
+    width: 100%;
+    margin: 3rem 0;
+    border: none;
+    border-top: 1px solid #c9c4bc;
+  }
+
+  .prose :global(h2) {
+    margin-top: 3rem;
+    margin-left: 0;
+    font-size: 1.85rem;
+  }
+
+  .prose :global(p),
+  .prose :global(li) {
+    color: #4e4943;
+    margin-left: 0;
+  }
+
+  .prose :global(li) {
+    margin: 0.5rem 0;
+  }
+
+  @media (max-width: 760px) {
+    .case-study {
+      padding: 5rem 0;
     }
 
     .metadata {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-        margin: 0;
-        padding: 1.5rem 0;
-        border-top: 1px solid #c9c4bc;
-        border-bottom: 1px solid #c9c4bc;
+      grid-template-columns: 1fr;
     }
+  }
 
-    dt {
-        margin-bottom: 0.25rem;
-        color: #685f56;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-    }
+  .prose :global(pre) {
+    margin: 2rem 0;
+    padding: 1.5rem 1.75rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    tab-size: 2;
+  }
 
-    dd {
-        margin: 0;
-    }
+  .prose :global(pre) > :global(code) {
+    display: block;
+  }
 
-    .prose {
-        margin-top: 4rem;
-        font-size: 1.1rem;
-    }
-
-    .prose :global(hr) {
-        width: 100%;
-        margin: 3rem 0;
-        border: none;
-        border-top: 1px solid #c9c4bc;
-    }
-
-    .prose :global(h2) {
-        margin-top: 3rem;
-        margin-left: 0;
-        font-size: 1.85rem;
-    }
-
-    .prose :global(p),
-    .prose :global(li) {
-        color: #4e4943;
-        margin-left: 0;
-    }
-
-    .prose :global(li) {
-        margin: 0.5rem 0;
-    }
-
-    @media (max-width: 760px) {
-        .case-study {
-            padding: 5rem 0;
-        }
-
-        .metadata {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .prose :global(pre) {
-        margin: 2rem 0;
-        padding: 1.5rem 1.75rem;
-        border-radius: 8px;
-        overflow-x: auto;
-        font-size: 0.9rem;
-        line-height: 1.6;
-        tab-size: 2;
-    }
-
-    .prose :global(pre) > :global(code) {
-        display: block;
-    }
-
-    .prose :global(:not(pre) > code) {
-        padding: 0.15em 0.4em;
-        border-radius: 4px;
-        background: #ebe9e3;
-        font-size: 0.85em;
-    }
+  .prose :global(:not(pre) > code) {
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    background: #ebe9e3;
+    font-size: 0.85em;
+  }
 </style>
