@@ -1,0 +1,46 @@
+---
+title: "Design System Validator"
+summary: "A validation layer that catches token errors in Figma before the build pipeline."
+role: "Software Architect / API Developer"
+year: 2026
+tags: ["Figma API", "Design Tokens", "GitHub Actions"]
+featured: true
+---
+
+import Figure from "../../components/Figure.astro";
+
+## The problem
+
+Token failures were only discovered after the transform job ran in CI.
+
+<Figure
+  src="https://placehold.co/1200x630/f5f4f0/685f56?text=Current+Pipeline"
+  alt="Current Figma to GitHub Actions to Artifactory pipeline"
+  caption="Figure 1 — Today's flow: failures surface late, in CI."
+/>
+
+## The approach
+
+I added an upstream validation layer that reads Figma metadata before transformation.
+
+<Figure
+  src="https://placehold.co/1200x630/f5f4f0/685f56?text=Proposed+Validation+Layer"
+  alt="Proposed upstream validation layer"
+  caption="Figure 2 — Validation moves feedback to the design stage."
+/>
+
+## A representative check
+
+```ts
+function validateAliasGraph(variables: FigmaVariable[]): ValidationIssue[] {
+  return variables
+    .filter((v) => v.aliasTarget && !resolves(v.aliasTarget))
+    .map((v) => ({
+      level: "error",
+      node: v.id,
+      message: `Alias target ${v.aliasTarget} does not resolve`,
+    }));
+}
+```
+
+The check runs at the variable/alias-graph layer first, with canvas-level attribution planned for a later phase.

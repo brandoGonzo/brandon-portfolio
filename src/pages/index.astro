@@ -1,17 +1,146 @@
 ---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
+const caseStudies = (await getCollection("case-studies"))
+  .filter((study) => study.data.featured)
+  .sort((a, b) => b.data.year - a.data.year);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Brandon Gonzales — Software Architect"
+  description="Software architect and API developer."
+>
+  <section class="hero">
+    <p class="eyebrow">Software Architect · API Developer</p>
+    <h1>I design clear, durable systems for complex problems.</h1>
+    <p class="intro">
+      I work across API design, cloud infrastructure, content platforms, and
+      design-system automation.
+    </p>
+    <a class="button" href="#work">Selected work</a>
+  </section>
+
+  <section id="work">
+    <div class="section-heading">
+      <p class="eyebrow">Selected work</p>
+      <h2>Case studies</h2>
+    </div>
+
+    <div class="case-studies">
+      {
+        caseStudies.map((study) => (
+          <a class="case-study" href={`/work/${study.id}/`}>
+            <p class="eyebrow">Case study · {study.data.year}</p>
+            <h3>{study.data.title}</h3>
+            <p>{study.data.summary}</p>
+            <div class="tags">
+              {study.data.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <p class="eyebrow">About</p>
+    <h2>Architecture with intent.</h2>
+    <p>
+      I focus on practical systems: explicit contracts, clean boundaries, and
+      technology choices that make teams faster rather than busier.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    max-width: 780px;
+    padding: 8rem 0 10rem;
+  }
+
+  .intro {
+    max-width: 580px;
+    margin: 2rem 0;
+    color: #4e4943;
+    font-size: 1.2rem;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.8rem 1.1rem;
+    background: #1b1b1a;
+    color: #f5f4f0;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  section {
+    padding: 6rem 0;
+  }
+
+  .section-heading {
+    margin-bottom: 2.5rem;
+  }
+
+  .case-studies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid #c9c4bc;
+    background: #c9c4bc;
+  }
+
+  .case-study {
+    min-height: 280px;
+    padding: 2rem;
+    background: #f5f4f0;
+    text-decoration: none;
+    transition: background 150ms ease;
+  }
+
+  .case-study:hover {
+    background: #ebe9e3;
+  }
+
+  .case-study > p:not(.eyebrow) {
+    color: #4e4943;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .tags span {
+    padding: 0.25rem 0.55rem;
+    border: 1px solid #c9c4bc;
+    color: #685f56;
+    font-size: 0.75rem;
+  }
+
+  .about {
+    max-width: 680px;
+  }
+
+  .about > p:last-child {
+    color: #4e4943;
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      padding: 6rem 0;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .case-studies {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

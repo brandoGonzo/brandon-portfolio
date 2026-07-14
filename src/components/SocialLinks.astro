@@ -1,0 +1,28 @@
+---
+const email = "you@example.com";
+const linkedIn = "https://www.linkedin.com/in/your-profile/";
+const bluesky = "https://bsky.app/profile/your-handle.bsky.social";
+---
+
+<div class="social-links" aria-label="Contact and social links">
+  <a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a href={bluesky} target="_blank" rel="noopener noreferrer">Bluesky</a>
+  <a href={`mailto:${email}`}>Email</a>
+</div>
+
+<style>
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
